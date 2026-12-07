@@ -7,7 +7,16 @@ export function groupNames(items: Item[]): string[] {
 export function matchingRecords(items: Item[], query: string, group: string) {
   const term = query.trim().toLocaleLowerCase()
   return items.filter(item => {
-    const content = [item.id, item.name, item.group, item.note, ...Object.values(item.values)]
-    return (!group || item.group === group) && content.some(value => String(value).toLocaleLowerCase().includes(term))
+    if (group && item.group !== group) return false
+    if (!term) return true
+    const readingText = item.readings.flatMap(reading => [
+      reading.id,
+      reading.round,
+      reading.sampledAt,
+      reading.note ?? '',
+      ...Object.values(reading.values).map(String),
+    ])
+    const content = [item.id, item.name, item.group, item.note, ...readingText]
+    return content.some(value => String(value).toLocaleLowerCase().includes(term))
   })
 }

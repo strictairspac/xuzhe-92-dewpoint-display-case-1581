@@ -28,7 +28,7 @@ const groups = computed(() => {
   const parameters = (values: typeof left.parameters) => new Map(Object.entries(values).map(([key, value]) => [key, String(value)]))
   const metrics = (run: typeof left) => new Map(run.result.metrics.map(metric => [metric.label, metric.value]))
   const findings = (run: typeof left) => new Map(run.result.findings.map(finding => [
-    finding.id, [finding.value, finding.detail, { good: '通过', warn: '需复核', neutral: '记录' }[finding.tone]].join(' · '),
+    finding.id, [finding.value, finding.detail, { good: '通过', warn: '需复核', danger: '达到露点', neutral: '记录' }[finding.tone]].join(' · '),
   ]))
   const titles = new Map([...left.result.findings, ...right.result.findings].map(finding => [finding.id, finding.title]))
   return [
